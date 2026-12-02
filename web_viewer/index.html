@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Digital Twin — 3DGS + AMR Live Viewer</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" id="ros-dot"></span>
+      <strong>DigiTwin 3DGS</strong>
+      <span class="meta">Room: 4.04m × 9.14m (13.25 × 30 ft)</span>
+    </div>
+    <div class="controls">
+      <input id="jetson-host" type="text" value="192.168.1.100" title="Jetson IP or hostname" />
+      <button id="btn-connect">Connect ROS</button>
+      <button id="btn-sim" class="active">Sim Pose</button>
+      <button id="btn-cam-mode">Camera: Free Orbit</button>
+      <span class="pose-readout" id="pose-readout">AMR: (0.00, 0.00) m | 0.0°</span>
+    </div>
+  </header>
+
+  <aside class="pip-panel">
+    <div class="panel-title">AMR Webcam (640×360)</div>
+    <img id="webcam-pip" alt="AMR Webcam Stream" />
+    <div class="pip-hint" id="pip-status">Offline — connect Jetson or use Sim</div>
+  </aside>
+
+  <aside class="wo-panel">
+    <div class="panel-header">
+      <span>3D Markers &amp; Work Orders (Phase 2 Ready)</span>
+      <button id="btn-export-wo">Export JSON</button>
+    </div>
+    <div class="wo-hint">Shift+Click anywhere on floor/scene to log a defect marker.</div>
+    <ul id="wo-list"></ul>
+  </aside>
+
+  <div class="status-toast" id="scene-status">Initializing PlayCanvas 3DGS…</div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+offline_3dgs/frames/
+offline_3dgs/colmap_ws/
+*.ply
+*.db
+.DS_Store
+__pycache__/
+*.pyc
